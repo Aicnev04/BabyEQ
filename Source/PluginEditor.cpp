@@ -18,13 +18,10 @@ BabyEQAudioProcessorEditor::BabyEQAudioProcessorEditor (BabyEQAudioProcessor& p)
     setSize (600, 400);
     addAndMakeVisible(dial1);
 	addAndMakeVisible(dial2);
-
 	dial1.setSliderStyle(juce::Slider::Rotary); 
     dial2.setSliderStyle(juce::Slider::Rotary);
-
 	dial1.setTextBoxStyle(juce::Slider::TextBoxBelow, true, 50, 20);
     dial2.setTextBoxStyle(juce::Slider::TextBoxBelow, true, 50, 20);
-
 }
 
 BabyEQAudioProcessorEditor::~BabyEQAudioProcessorEditor()
@@ -34,11 +31,6 @@ BabyEQAudioProcessorEditor::~BabyEQAudioProcessorEditor()
 //==============================================================================
 void BabyEQAudioProcessorEditor::paint (juce::Graphics& g)
 {
-    // (Our component is opaque, so we must completely fill the background with a solid colour)
-    //g.fillAll (getLookAndFeel().findColour (juce::ResizableWindow::backgroundColourId));
-    //g.setColour (juce::Colours::white);
-    //g.setFont (juce::FontOptions (15.0f));
-    //g.drawFittedText ("Hello World!", getLocalBounds(), juce::Justification::centred, 1);
 }
 
 void BabyEQAudioProcessorEditor::resized()
