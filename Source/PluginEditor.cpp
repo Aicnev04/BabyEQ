@@ -16,12 +16,11 @@ BabyEQAudioProcessorEditor::BabyEQAudioProcessorEditor (BabyEQAudioProcessor& p)
     // Make sure that before the constructor has finished, you've set the
     // editor's size to whatever you need it to be.
     setSize (600, 400);
-    addAndMakeVisible(dial1);
-	addAndMakeVisible(dial2);
-	dial1.setSliderStyle(juce::Slider::Rotary); 
-    dial2.setSliderStyle(juce::Slider::Rotary);
-	dial1.setTextBoxStyle(juce::Slider::TextBoxBelow, true, 50, 20);
-    dial2.setTextBoxStyle(juce::Slider::TextBoxBelow, true, 50, 20);
+    addAndMakeVisible(lowPassDial);
+	lowPassDial.setSliderStyle(juce::Slider::Rotary); 
+	lowPassDial.setRange(0.0f, 1.0f);
+	lowPassDial.setTextBoxStyle(juce::Slider::TextBoxBelow, true, 50, 20);
+	lowPassDial.onValueChange = [this] { audioProcessor.lowPassValue = lowPassDial.getValue(); };
 }
 
 BabyEQAudioProcessorEditor::~BabyEQAudioProcessorEditor()
@@ -41,6 +40,5 @@ void BabyEQAudioProcessorEditor::resized()
     const int dialWidth = getWidth() / 2 - border;
 	const int dialHeight = getHeight() - border - 100;
 
-	dial1.setBounds(border, border, dialWidth, dialHeight);
-	dial2.setBounds(getWidth() / 2 + border, border, dialWidth, dialHeight);
+	lowPassDial.setBounds(border, border, dialWidth, dialHeight);
 }
